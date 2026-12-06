@@ -1,0 +1,50 @@
+# Weights & Checkpoints (temporarily withheld until post-defense / v2 release policy)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+
+# Raw Clinical Data & Media (HS-CMU IRB 2023-S-454 — NEVER commit clinical images)
+data/
+HS-CMU/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+*.mp4
+*.avi
+
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+*.egg-info/
+dist/
+build/
+
+# Credentials & Local Secrets
+*.key
+*.pem
+*.p12
+*token*
+*secret*
+
+# OS / IDE / Notebooks
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+.vscode/
+.idea/

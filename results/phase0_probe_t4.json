@@ -1,0 +1,176 @@
+{
+  "gpu_name": "Tesla T4",
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "torch_version": "2.14.1+cu130",
+  "tf32_matmul": true,
+  "phys_vessel_prob": 0.0,
+  "res_256": {
+    "dgunet_x_pro": {
+      "status": "ok",
+      "model": "dgunet_x_pro",
+      "res": 256,
+      "batch_size": 2,
+      "n_steps": 10,
+      "params": 7335529,
+      "params_M": 7.3355,
+      "sec_per_step": 1.426,
+      "elapsed_sec": 14.26,
+      "peak_vram_gb": 4.072,
+      "finite_loss": true,
+      "losses": [
+        0.06806,
+        0.07222,
+        0.05992,
+        0.06102,
+        0.05895,
+        0.08281,
+        0.05624,
+        0.06829,
+        0.06381,
+        0.07315
+      ],
+      "step0_val8": {
+        "PSNR": 25.73251,
+        "SSIM": 0.82993,
+        "edge_mse": 30.09567
+      }
+    },
+    "shared_control": {
+      "status": "ok",
+      "model": "shared_control",
+      "res": 256,
+      "batch_size": 2,
+      "n_steps": 10,
+      "params": 7565741,
+      "params_M": 7.5657,
+      "sec_per_step": 1.572,
+      "elapsed_sec": 15.72,
+      "peak_vram_gb": 6.813,
+      "finite_loss": true,
+      "losses": [
+        0.14197,
+        0.14772,
+        0.08794,
+        0.05191,
+        0.0678,
+        0.07802,
+        0.06337,
+        0.05481,
+        0.05526,
+        0.07001
+      ]
+    },
+    "official_dgunet": {
+      "status": "ok",
+      "model": "official_dgunet",
+      "res": 256,
+      "batch_size": 2,
+      "n_steps": 10,
+      "params": 17331512,
+      "params_M": 17.3315,
+      "sec_per_step": 2.848,
+      "elapsed_sec": 28.48,
+      "peak_vram_gb": 10.309,
+      "finite_loss": true,
+      "losses": [
+        0.45195,
+        1.2598,
+        0.87487,
+        0.40806,
+        0.24189,
+        0.35009,
+        0.24142,
+        0.22397,
+        0.21138,
+        0.24662
+      ]
+    },
+    "moce_ir_s": {
+      "status": "ok",
+      "model": "moce_ir_s",
+      "res": 256,
+      "batch_size": 2,
+      "n_steps": 10,
+      "params": 11477640,
+      "params_M": 11.4776,
+      "sec_per_step": 1.639,
+      "elapsed_sec": 16.39,
+      "peak_vram_gb": 11.073,
+      "finite_loss": true,
+      "losses": [
+        0.11255,
+        0.06787,
+        0.04581,
+        0.04776,
+        0.04373,
+        0.05,
+        0.03613,
+        0.04439,
+        0.03932,
+        0.04353
+      ]
+    }
+  },
+  "res_512": {
+    "dgunet_x_pro": {
+      "B1": {
+        "status": "ok",
+        "model": "dgunet_x_pro",
+        "res": 512,
+        "batch_size": 1,
+        "n_steps": 1,
+        "params": 7335529,
+        "params_M": 7.3355,
+        "sec_per_step": 1.416,
+        "elapsed_sec": 1.42,
+        "peak_vram_gb": 7.785,
+        "finite_loss": true,
+        "losses": [
+          0.07837
+        ],
+        "step0_val8": {
+          "PSNR": 26.85871,
+          "SSIM": 0.88282,
+          "edge_mse": 23.53263
+        },
+        "hotstart": {
+          "loaded": 181,
+          "skipped_nonparam": 0
+        }
+      }
+    },
+    "shared_control": {
+      "B1": {
+        "status": "error",
+        "model": "shared_control",
+        "res": 512,
+        "batch_size": 1,
+        "returncode": 1,
+        "error": " the C++ engine to run the backward pass\n    ^\nRuntimeError: cusolver error: CUSOLVER_STATUS_INTERNAL_ERROR, when calling `cusolverDnCreate(handle)`. If you keep seeing this error, you may use `torch.backends.cuda.preferred_linalg_library()` to try linear algebra operators with other supported backends. See https://pytorch.org/docs/stable/backends.html#torch.backends.cuda.preferred_linalg_library\n"
+      }
+    },
+    "official_dgunet": {
+      "B1": {
+        "status": "oom",
+        "model": "official_dgunet",
+        "res": 512,
+        "batch_size": 1,
+        "params": 17331512,
+        "error": "CUDA out of memory. Tried to allocate 128.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 93.81 MiB is free. Including non-PyTorch memory, this process has 14.47 GiB memory in use. Of the all"
+      }
+    },
+    "moce_ir_s": {
+      "B1": {
+        "status": "oom",
+        "model": "moce_ir_s",
+        "res": 512,
+        "batch_size": 1,
+        "params": 11477640,
+        "error": "CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 17.81 MiB is free. Including non-PyTorch memory, this process has 14.54 GiB memory in use. Of the allo"
+      }
+    }
+  }
+}

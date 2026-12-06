@@ -1,0 +1,6 @@
+model_display,code_key,status,t4_native_status,l4_vram_gb,vram_mode,step0_psnr,step0_ssim,step0_edge_mse,latest_step,latest_psnr,latest_ssim,latest_edge_mse,latest_tau090_psnr,l4_fps
+PhysDGUNet (Ours),dgunet_x_pro,DONE (3000/3000),OK (7.79 GB),7.927,Native,33.50361,0.90555,6.83985,3000,34.12126,0.90991,5.77978,33.1498,4.81
+DGUNet-Shared (Control),shared_control,DONE (3000/3000),cuSOLVER err (13.35 GB L4 native),13.354,Native,31.39043,0.89863,10.29004,3000,34.23217,0.91257,5.83907,32.6803,2.5
+DGUNet (CVPR'22),official_dgunet,RUNNING (2000/3000),OOM (>14.56 GiB),6.11,Grad-Ckpt (OOM Native),32.24395,0.90345,8.82534,2000,33.81587,0.91118,6.51661,32.3236,
+DGUNet-Calib,official_dgunet_calib,DONE (3000/3000),OOM (>14.56 GiB),6.128,Grad-Ckpt (OOM Native),34.16324,0.89903,6.13973,3000,34.92837,0.91291,4.6823,33.7051,1.23
+MoCE-IR-S (CVPR'25),moce_ir_s,DONE (3000/3000),OOM (>14.56 GiB T4 / >22.03 GiB L4),3.404,Grad-Ckpt (OOM Native),31.67637,0.88876,10.18597,3000,34.70022,0.91045,5.34756,33.0208,4.28

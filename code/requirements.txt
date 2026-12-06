@@ -1,0 +1,10 @@
+# Core runtime dependencies for PhysDGUNet (PhysDGUNet-Endo) & Evaluation Suite
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+scipy>=1.10.0
+pillow>=10.0.0
+lpips>=0.1.4
+matplotlib>=3.7.0
+einops>=0.7.0
+timm>=0.9.0
