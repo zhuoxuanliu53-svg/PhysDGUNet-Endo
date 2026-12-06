@@ -159,7 +159,7 @@ class DeepLook_ModelLoader:
     def INPUT_TYPES(cls) -> Dict[str, Any]:
         return {
             "required": {
-                "model_preset": (list(MODEL_PRESETS.keys()), {"default": "DGUNet_X_Pro_1000"}),
+                "model_preset": (list(MODEL_PRESETS.keys()), {"default": "PhysDGUNet_512"}),
                 "device_mode": (["auto_cuda", "cpu"], {"default": "auto_cuda"}),
                 "custom_ckpt_path": ("STRING", {"default": "", "multiline": False}),
             }

@@ -50,6 +50,30 @@ SUITE_NAMES: Tuple[str, ...] = (
 )
 
 MODEL_PRESETS: Dict[str, Dict[str, Any]] = {
+    "PhysDGUNet_512": {
+        "arch": "dgunet_x_pro",
+        "ckpt": V6_DIR / "checkpoints" / "dgunet_x_pro_res512_best.pt",
+        "target_hw": (512, 512),
+        "poly_gamma_init": -2.5,
+        "desc": "PhysDGUNet (Ours, 512x512, 7.34M params, 7.93 GB native VRAM)",
+    },
+    "PhysDGUNet_256": {
+        "arch": "dgunet_x_pro",
+        "ckpt": V6_DIR / "checkpoints" / "dgunet_x_pro_res256_best.pt",
+        "target_hw": (256, 256),
+        "poly_gamma_init": -2.5,
+        "desc": "PhysDGUNet (Ours, 256x256, 6,000 steps, 7.34M params)",
+    },
+    "DGUNet_CVPR22_512": {
+        "arch": "official_dgunet",
+        "ckpt": V6_DIR / "checkpoints" / "official_dgunet_res512_best.pt",
+        "desc": "DGUNet (CVPR'22, 512x512, 17.33M params)",
+    },
+    "DGUNet_CVPR22_256": {
+        "arch": "official_dgunet",
+        "ckpt": V6_DIR / "checkpoints" / "official_dgunet_res256_best.pt",
+        "desc": "DGUNet (CVPR'22, 256x256, 6,000 steps, 17.33M params)",
+    },
     "Official_DGUNet_1000": {
         "arch": "official_dgunet",
         "ckpt": V6_DIR / "runs" / "longrun_1000_ood_v5" / "Official_DGUNet_step1000.pt",
@@ -58,7 +82,7 @@ MODEL_PRESETS: Dict[str, Dict[str, Any]] = {
     "DGUNet_X_Pro_1000": {
         "arch": "dgunet_x_pro",
         "ckpt": V6_DIR / "runs" / "dgunet_x_pro_1000" / "DGUNet_X_Pro_step1000.pt",
-        "desc": "Option A DGUNet-X-Pro (M0 4-DOF + Simplex Multi-Wiener HQS + ReparamGH-CSFF + 2DGS Head)",
+        "desc": "Option A PhysDGUNet (M0 4-DOF + Simplex Multi-Wiener HQS + ReparamGH-CSFF + 2DGS Head)",
     },
     "PureOmni_GS_v51_1000": {
         "arch": "pureomni_v51",
@@ -116,7 +140,11 @@ def load_model_bundle(
     if arch == "official_dgunet":
         model: nn.Module = RectifiedDGUNetBaseline()
     elif arch == "dgunet_x_pro":
-        model = DGUNetX(preset="pro", target_hw=(256, 256), poly_gamma_init=-1.5)
+        model = DGUNetX(
+            preset="pro",
+            target_hw=spec.get("target_hw", (256, 256)),
+            poly_gamma_init=spec.get("poly_gamma_init", -1.5),
+        )
     elif arch == "pureomni_v51":
         model = PureOmniGSv51(target_hw=(256, 256))
     else:
